@@ -1,0 +1,14 @@
+name: List Cartesia voices
+on:
+  push:
+    paths:
+      - "tools/list_voices.py"
+  workflow_dispatch:
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          CARTESIA_API_KEY: ${{ secrets.CARTESIA_API_KEY }}
+        run: python tools/list_voices.py
