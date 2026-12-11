@@ -48,6 +48,7 @@ def main():
             "language": LANG,
             "output_format": {"container": "wav", "encoding": "pcm_s16le", "sample_rate": 44100}})
         out = root / "narration/audio" / (s.stem + ".wav")
+        out.parent.mkdir(parents=True, exist_ok=True)
         out.write_bytes(audio)
         print(f"Narrated {s.name} -> {out.name} ({len(audio)//1024} KB)")
 
