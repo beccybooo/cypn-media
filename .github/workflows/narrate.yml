@@ -1,0 +1,29 @@
+name: Narrate scripts with Blair
+
+on:
+  push:
+    paths:
+      - "scripts/**.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  narrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Make narration
+        env:
+          CARTESIA_API_KEY: ${{ secrets.CARTESIA_API_KEY }}
+        run: python tools/narrate.py
+      - name: Save audio to the repository
+        run: |
+          git config user.name "cypn-narrator"
+          git config user.email "actions@users.noreply.github.com"
+          git add narration/audio
+          git diff --cached --quiet || (git commit -m "Add narration" && git push)
