@@ -20,6 +20,7 @@ jobs:
       - name: Make narration
         env:
           CARTESIA_API_KEY: ${{ secrets.CARTESIA_API_KEY }}
+          VOICE_ID: fd91495f-b8da-4944-ab8f-674c13089d7f
         run: python tools/narrate.py
       - name: Save audio to the repository
         run: |
